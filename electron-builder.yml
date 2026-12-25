@@ -1,0 +1,29 @@
+appId: com.prism.studio
+productName: Prism Studio
+copyright: Copyright (c) 2026 Prism Studio
+asar: false
+npmRebuild: false
+electronDist: node_modules/electron/dist
+electronLanguages:
+  - zh-CN
+  - en-US
+directories:
+  output: .build_tmp
+files:
+  - out/**/*
+  - sidecar/**/*
+  - "!sidecar/**/__pycache__/**/*"
+  - "!sidecar/**/*.pyc"
+  - skills/**/*
+  - resources/prism_studio.ico
+  - package.json
+  - "!out/renderer/media/*.txt"
+  - "!node_modules/**/*"
+win:
+  target:
+    - target: dir
+      arch:
+        - x64
+  icon: resources/prism_studio.ico
+  executableName: Prism Studio
+  signAndEditExecutable: true

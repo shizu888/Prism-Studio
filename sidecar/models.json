@@ -1,0 +1,69 @@
+{
+  "pythonPath": "",
+  "modelsDirEnv": "PRISM_MODELS_DIR",
+  "defaultModelsDirName": "PrismStudioModels",
+  "slots": {
+    "scan": {
+      "engine": "yolo11n_seg",
+      "filename": "yolo11n-seg.pt",
+      "resident": false,
+      "device": "cpu",
+      "conf": 0.25,
+      "urls": [
+        "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11n-seg.pt"
+      ]
+    },
+    "segment": {
+      "engine": "sam2",
+      "filename": "sam2.1_t.pt",
+      "resident": true,
+      "urls": [
+        "https://github.com/ultralytics/assets/releases/download/v8.3.0/sam2.1_t.pt"
+      ]
+    },
+    "inpaint": {
+      "engine": "lama",
+      "filename": "big-lama.pt",
+      "resident": false,
+      "watermark_dilate_px": 3,
+      "urls": [
+        "https://github.com/enesmsahin/simple-lama-inpainting/releases/download/v0.1.0/big-lama.pt",
+        "https://huggingface.co/smartywu/big-lama/resolve/main/big-lama.pt"
+      ],
+      "alternate_slot": {
+        "name": "propainter",
+        "engine": "propainter",
+        "enabled": false,
+        "filename": "ProPainter.pth",
+        "description": "Optional ProPainter video/sequence inpainting backend slot (disabled by default; single-image uses LaMa)"
+      }
+    },
+    "skin_retouch": {
+      "engine": "face_freq_retouch",
+      "filename": null,
+      "resident": false,
+      "default_texture_preserve": 55,
+      "default_strength": 70
+    },
+    "super_res": {
+      "engine": "realesrgan_x4plus_rrdb",
+      "filename": "RealESRGAN_x4plus.pth",
+      "resident": false,
+      "tile": 384,
+      "tile_pad": 32,
+      "scale_supported": [2, 4],
+      "urls": [
+        "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth"
+      ]
+    }
+  },
+  "optional_slots": {
+    "propainter": {
+      "name": "propainter",
+      "engine": "propainter",
+      "enabled": false,
+      "filename": "ProPainter.pth",
+      "description": "Optional ProPainter video/sequence inpainting backend slot (disabled by default; single-image uses LaMa)"
+    }
+  }
+}

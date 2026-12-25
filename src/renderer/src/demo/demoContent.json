@@ -1,0 +1,259 @@
+{
+  "project": {
+    "name": "Prism Studio",
+    "cnName": "棱镜工作室",
+    "course": "CS3231 数字图像处理",
+    "taskLabel": "期末大作业 · 任务四 · 小型图像处理系统",
+    "openingSubtitle": "从繁杂菜单到极简直觉，打造非破坏式桌面图像处理工作台",
+    "closingQuote": "从课堂算法到指尖体验，从繁杂工具回归专注创作。",
+    "closingSub": "感谢各位老师与同学聆听 · 随时可切回真软件现场体验（按 Esc）",
+    "designConcept": {
+      "title": "为什么重新设计一款图像处理软件？",
+      "painPoints": [
+        {
+          "head": "单步覆盖，无法回头",
+          "desc": "传统实验脚本每跑一步就覆盖原图，想微调中间某步参数只能从头重算。"
+        },
+        {
+          "head": "界面晦涩，操作割裂",
+          "desc": "按钮堆满学术参数与灰框弹窗，缺少直观前后对比与实时直方图反馈。"
+        },
+        {
+          "head": "卡顿明显，扩展受限",
+          "desc": "大图滤波或形态学迭代容易卡死界面，难以结合现代 3D 调色与本地 AI 修图。"
+        }
+      ],
+      "solutions": [
+        {
+          "head": "非破坏式图层与时光回退",
+          "desc": "每一步操作独立成层，随时开关、拖动调序、一键对比原图，所有步骤无损保存进单文件工程。"
+        },
+        {
+          "head": "后台多线程 60fps 流畅交互",
+          "desc": "图像处理在独立后台线程运行，拖动滑块丝滑跟手，导出时自动按原图全尺寸精算。"
+        },
+        {
+          "head": "浅雾极简界面 + 端侧本地 AI",
+          "desc": "顶部墨玉灵动岛统一收纳状态、导出与语音修图，离线调用本机显卡完成去路人、去水印与高清放大。"
+        }
+      ]
+    },
+    "aiHighlight": {
+      "title": "端侧本地 AI 语音精修闭环",
+      "subtitle": "一句自然语言指令，本机显卡离线协同传统无损图层完成成片级精修",
+      "beforeImage": "04_答辩演示素材/海滨人像_待修原图.jpg",
+      "afterImage": "03_Prism_Studio/public/demo/stage_05_upscaled.jpg",
+      "bullets": [
+        "智能分割与净影消除：自动识别背景抢镜路人与角落半透明水印，无痕补全海堤与水面纹理",
+        "电影级无损调色栈：自动写入 3D LUT、RGB 单调曲线与 8 色相微调，保留随时二次编辑能力",
+        "2× 超分辨率细节重塑：端侧本地高清放大，发丝、风衣织纹与远景建筑清晰还原",
+        "人工确认安全机制：AI 改动全部留在预览分支，点击顶部「落实」才正式写入历史主干"
+      ]
+    }
+  },
+  "showcase": {
+    "mainAsset": "showcase_main.jpg",
+    "overlayAsset": "showcase_overlay.jpg",
+    "beachRawAsset": "beach_raw.jpg",
+    "beachFinalUrl": "./demo/stage_05_upscaled.jpg",
+    "features": [
+      { "index": 1, "key": "adjust", "shortLabel": "调色", "title": "基础调色与实时直方图", "detail": "亮度 / 对比度 / 饱和度滑块与 CLAHE 局部增强实时联动" },
+      { "index": 2, "key": "color_space", "shortLabel": "色彩", "title": "多色彩空间转换", "detail": "支持 Lab / YCbCr / HSI / HSV / 灰度 / XYZ 分析与通道回转" },
+      { "index": 3, "key": "threshold", "shortLabel": "分割", "title": "自动与手动二值化", "detail": "Otsu 自动计算最佳阈值，支持直方图滑线手动精调" },
+      { "index": 4, "key": "morphology", "shortLabel": "形态", "title": "数学形态学点阵修整", "detail": "腐蚀 / 膨胀 / 开闭运算与轮廓提取，实时显示结构元素点阵" },
+      { "index": 5, "key": "filter", "shortLabel": "滤波", "title": "空域滤波、锐化与边缘", "detail": "双边保边平滑、USM 清晰锐化与 Sobel / Canny 边缘提取" },
+      { "index": 6, "key": "merge", "shortLabel": "合并", "title": "双图透明度与模式混合", "detail": "拖拽叠加第二张照片，自由调节透明度与滤色 / 叠底等混合模式" },
+      { "index": 7, "key": "geometry", "shortLabel": "变形", "title": "弧形刻度尺旋转裁剪翻转", "detail": "任意角度弧形旋转尺、比例裁剪框及一键左右 / 上下翻转" },
+      { "index": 8, "key": "style", "shortLabel": "风格", "title": "6 大风格滤镜与 3D LUT", "detail": "铅笔素描、油画、卡通、怀旧胶片、浮雕、移轴及标准电影色调" },
+      { "index": 9, "key": "layers", "shortLabel": "图层", "title": "非破坏式图层自由开关", "detail": "任意隐藏 / 显露或重排历史步骤，原图像素始终零损伤" },
+      { "index": 10, "key": "export", "shortLabel": "导出", "title": "墨玉灵动岛无损导出", "detail": "一键切换 PNG / JPG / WebP、实时估算体积并支持 .ilab 单文件工程" }
+    ]
+  },
+  "courseLabs": [
+    {
+      "id": "exp01",
+      "code": "实验一",
+      "shortName": "人脸关键点",
+      "fullName": "实验一 · 人脸检测与 68 关键点提取",
+      "ownerId": "member_2",
+      "summary": "基于 HOG 特征定位人脸边框，回归提取五官与轮廓 68 个空间关键点。"
+    },
+    {
+      "id": "exp02",
+      "code": "实验二",
+      "shortName": "图像增强",
+      "fullName": "实验二 · 灰度直方图与色彩增强",
+      "ownerId": "member_1",
+      "summary": "通过直方图均衡、伽马变换与色彩饱和度调整，拉开图像明暗与细节层次。"
+    },
+    {
+      "id": "exp03",
+      "code": "实验三",
+      "shortName": "手势识别",
+      "fullName": "实验三 · 手势特征提取与实时识别",
+      "ownerId": "member_2",
+      "summary": "定位手部 21 个骨骼关节点，结合指节夹角与伸指判定实现稳定实时手势识别。"
+    },
+    {
+      "id": "exp04",
+      "code": "实验四",
+      "shortName": "图像复原",
+      "fullName": "实验四 · 噪声滤除与模糊图像复原",
+      "ownerId": "member_3",
+      "summary": "对比中值滤波、自适应中值、频域陷波与去模糊算法，还原受损图像清晰度。"
+    }
+  ],
+  "members": [
+    {
+      "id": "member_1",
+      "orderLabel": "01",
+      "name": "演示成员 A",
+      "isLead": true,
+      "projectRole": "架构设计与交互主创",
+      "projectDuties": "统筹 Prism Studio 整体架构、非破坏式图层与时光回退体系、浅雾云海流体交互及端侧 AI 语音闭环整合",
+      "claimedLabIds": ["exp02"],
+      "labFocusTitle": "聚焦实验二 · 图像增强与对比度重塑",
+      "labPairs": [
+        {
+          "id": "lab_eq",
+          "labId": "exp02",
+          "title": "实验二 · 灰度直方图均衡化增强",
+          "beforeLabel": "原始灰度图",
+          "afterLabel": "均衡化增强后",
+          "beforeSrc": "./demo/labs/exp02_eq_before.png",
+          "afterSrc": "./demo/labs/exp02_eq_after.png",
+          "caption": "重新拉伸像素灰度分布，让原本偏灰平淡的暗部纹理与人物面部细节瞬间立体。"
+        },
+        {
+          "id": "lab_vivid",
+          "labId": "exp02",
+          "title": "实验二 · 色彩鲜艳度与影调层次增强",
+          "beforeLabel": "标准原图",
+          "afterLabel": "色彩层次增强",
+          "beforeSrc": "./demo/labs/exp02_vivid_before.jpg",
+          "afterSrc": "./demo/labs/exp02_vivid_after.png",
+          "caption": "在保持主体自然的前提下精准提升色阶对比与饱和度，直观感受到点运算对观感的巨大影响。"
+        }
+      ],
+      "reflections": [
+        "做完实验二后真正理解了“直方图就是一张照片的明暗密码”，拉一条曲线或做一次均衡，背后都是像素分布的重新排布。",
+        "对比纯命令行脚本与桌面软件，切身体会到把算法做成实时可调、可撤销的交互滑块，才算真正把图像处理技术交到用户手里。",
+        "从单个课堂脚本一路打磨到完整工程系统，收获最大的是“性能优化与产品思维”——让复杂算法在 60 帧下丝滑响应。"
+      ]
+    },
+    {
+      "id": "member_2",
+      "orderLabel": "02",
+      "name": "演示成员 B",
+      "isLead": false,
+      "projectRole": "特征处理与核心算法协作",
+      "projectDuties": "协作完成色彩空间转换、黑白阈值分割模块联调及基础图像处理流程验证",
+      "claimedLabIds": ["exp01", "exp03"],
+      "labFocusTitle": "聚焦实验一（人脸关键点）与实验三（手势识别）",
+      "labPairs": [
+        {
+          "id": "lab_face",
+          "labId": "exp01",
+          "title": "实验一 · HOG 人脸定位与 68 关键点回归",
+          "beforeLabel": "双人实拍原图",
+          "afterLabel": "人脸框与 68 点定位",
+          "beforeSrc": "./demo/labs/exp01_face_before.jpg",
+          "afterSrc": "./demo/labs/exp01_face_after.jpg",
+          "caption": "精准框出画面中两位人物面部区域，并稳定标出眉眼、鼻梁、嘴唇与下颌 68 个特征点。"
+        },
+        {
+          "id": "lab_hand",
+          "labId": "exp03",
+          "title": "实验三 · 21 点手部骨架提取与多手势判定",
+          "beforeLabel": "识别态 · 五指手掌",
+          "afterLabel": "识别态 · 三指手势",
+          "beforeSrc": "./demo/labs/exp03_hand_before.jpg",
+          "afterSrc": "./demo/labs/exp03_hand_after.jpg",
+          "caption": "实时追踪手部 21 个关节点并计算指节夹角，配合跨帧防抖在摄像头前稳定区分多种手势。"
+        }
+      ],
+      "reflections": [
+        "通过实验一与实验三，直观理解了计算机“看懂图像”的完整链条：先框出目标区域，再提取关键几何点，最后转化为逻辑判断。",
+        "在实验三调试实时手势时发现光照变化与画面抖动会导致误判，加入关节角阈值和连续帧稳定判断后，准确率明显提高。",
+        "这些特征提取和区域定位的经验，也让我更深刻地理解了大作业中颜色空间分析与目标分割的底层思路。"
+      ]
+    },
+    {
+      "id": "member_3",
+      "orderLabel": "03",
+      "name": "演示成员 C",
+      "isLead": false,
+      "projectRole": "滤镜优化与测试验收",
+      "projectDuties": "负责形态学与风格滤镜体验核查、多图合并边界测试及全链路功能验收",
+      "claimedLabIds": ["exp04"],
+      "labFocusTitle": "聚焦实验四 · 噪声滤除与退化图像复原",
+      "labPairs": [
+        {
+          "id": "lab_denoise",
+          "labId": "exp04",
+          "title": "实验四 · 椒盐噪声与自适应中值滤波复原",
+          "beforeLabel": "强椒盐噪声退化图",
+          "afterLabel": "自适应中值滤波复原",
+          "beforeSrc": "./demo/labs/exp04_denoise_before.png",
+          "afterSrc": "./demo/labs/exp04_denoise_after.png",
+          "caption": "相比普通均值模糊，自适应中值滤波精准剔除黑白噪点，同时牢牢保住了礁石边缘与海面云影。"
+        },
+        {
+          "id": "lab_deblur",
+          "labId": "exp04",
+          "title": "实验四 · 模糊退化建模与清晰化复原",
+          "beforeLabel": "模糊退化输入图",
+          "afterLabel": "去模糊与锐化复原",
+          "beforeSrc": "./demo/labs/exp04_deblur_before.png",
+          "afterSrc": "./demo/labs/exp04_deblur_after.png",
+          "caption": "针对真实拍摄中的运动模糊进行退化估计与迭代复原，有效找回远山、海浪与倒影的锐利轮廓。"
+        }
+      ],
+      "reflections": [
+        "实验四让我明白“不同噪声必须对症下药”：高斯噪声适合平滑保边，椒盐噪声要用中值类滤波，周期条纹则要到频域做陷波。",
+        "在做算法对比测试时，学会了既看主观清晰度、也看客观指标，并在去噪力度与细节保留之间寻找平衡点。",
+        "把这套对比测试的严谨习惯带入大作业验收，反复核查了 10 项核心功能的边界场景，保证了现场演示稳定可靠。"
+      ]
+    }
+  ],
+  "ppt": {
+    "outputFile": "Prism_Studio_演示备份PPT.pptx",
+    "bgCloudSea": "02_预备资产与源码模块/新启动动画_原片投放区/01_Banana定调原图/03_工作台纯净云海图.png",
+    "appIcon": "03_Prism_Studio/public/assets/prism_studio_icon.png",
+    "featurePages": [
+      {
+        "pageTag": "功能实机 · 1 / 3",
+        "title": "基础调色、色彩空间、二值化与 3D LUT",
+        "subtitle": "覆盖任务四亮度对比度、Lab / YCbCr / HSI 色彩转换与自动 / 手动阈值分割",
+        "image": "04_答辩演示素材/功能实机截图/feature_grid_01.png",
+        "bullets": [
+          "实时直方图联动：8 项调色滑块与 CLAHE 均衡化零卡顿反馈",
+          "六大色彩空间：支持通道分析视图、独立微调与灰度提取",
+          "五模二值化分割：Otsu 自动算阈值 + 直方图蓝线手动拖动"
+        ]
+      },
+      {
+        "pageTag": "功能实机 · 2 / 3",
+        "title": "数学形态学、空域滤波锐化与几何变形",
+        "subtitle": "覆盖任务四腐蚀膨胀、高斯 / 中值 / 均值 / 锐化滤波及旋转裁剪翻转",
+        "image": "04_答辩演示素材/功能实机截图/feature_grid_02.png",
+        "bullets": [
+          "形态学实时点阵：支持腐蚀 / 膨胀 / 开闭 / 轮廓，直观预览核形状",
+          "全套空域滤波：平滑去噪、USM 锐化与 Sobel / Canny 边缘检测",
+          "无损几何变换：弧形刻度尺任意旋转、比例裁剪与一键水平 / 垂直翻转"
+        ]
+      },
+      {
+        "pageTag": "功能实机 · 3 / 3",
+        "title": "六大艺术风格滤镜与多图混合合并",
+        "subtitle": "远超任务四 2 种风格要求，并支持双图透明度混合与单文件工程导出",
+        "image": "04_答辩演示素材/功能实机截图/feature_grid_03.png",
+        "bullets": [
+          "六大风格缩略图墙：素描、油画、卡通、怀旧胶片、浮雕、移轴一键预览",
+          "多图自由叠加：拖入第二张图即建合并层，支持透明度与 5 种混合模式",
+          "非破坏式管理与导出：任意开关重排图层，支持 PNG / JPG / WebP 与 .ilab 工程"
+        ]
+      }
+    ]
+  }
+}

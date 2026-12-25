@@ -1,0 +1,40 @@
+{
+  "name": "prism-studio",
+  "version": "1.0.0",
+  "description": "Prism Studio — 现代非破坏式数字图像处理桌面工作室",
+  "author": "Prism Studio",
+  "license": "MIT",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "dev:demo": "node -e \"const {spawn}=require('child_process');const p=spawn('npx',['electron-vite','dev'],{stdio:'inherit',shell:true,env:{...process.env,PRISM_DEMO:'1'}});p.on('exit',c=>process.exit(c??0));\"",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "pack:app": "node scripts/pack-app.mjs",
+    "sync:app": "node scripts/sync-app.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@techstark/opencv-js": "^4.10.0-release.1",
+    "fflate": "^0.8.2",
+    "immer": "^10.1.1",
+    "lucide-react": "^0.469.0",
+    "motion": "^12.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^4.6.7",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^3.1.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.0.0"
+  }
+}

@@ -2,6 +2,10 @@
 
 > 现代、非破坏式数字图像处理桌面工作室 —— 让图像处理，回归直觉。
 
+> **下载 Windows 版**：前往 [Releases](https://github.com/shizu888/Prism-Studio/releases) 下载 `PrismStudio-v1.0.0-win-x64.zip`，解压后双击 `Prism Studio.exe` 即可运行，普通用户无需安装 Node.js。
+>
+> 源码下载：仓库页面点击 **Code → Download ZIP**，或 `git clone https://github.com/shizu888/Prism-Studio.git`。
+
 Prism Studio 是一个基于 **Electron + React + TypeScript + OpenCV.js / WebGL** 的跨平台桌面图像处理应用（当前打包脚本以 Windows 为主）。它把调色、色彩空间、二值化、形态学、滤镜、风格化、图像合并、几何变换与端侧 AI 修图统一到一套「非破坏式图层栈」里：每一步操作都是可调参数、可开关、可排序、可撤销的图层，实时预览，随时回退。
 
 项目同时内置标准 **MCP Server**，可让本地 AI Agent（OpenCode CLI / DeepSeek Harness 等）通过工具调用直接操作当前画面，并支持离线语音输入。
